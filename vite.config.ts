@@ -14,8 +14,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'けんこう手帳',
-        short_name: 'けんこう手帳',
+        name: '健康手帳',
+        short_name: '健康手帳',
         description: '体組成と睡眠を毎日かんたんに記録する、自分専用の健康記録アプリ',
         lang: 'ja',
         start_url: base,

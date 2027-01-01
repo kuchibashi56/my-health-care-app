@@ -51,7 +51,7 @@ export function Home({ onOpenRecord, onOpenTrend }: Props) {
   return (
     <>
       <div className="page-head">
-        <h1>けんこう手帳</h1>
+        <h1>健康手帳</h1>
         <span className="page-head__sub">{formatLong(today)}</span>
       </div>
 
