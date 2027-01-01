@@ -29,10 +29,8 @@
 
 ### 公開する（GitHub Pages）
 
-1. このリポジトリの **Settings → Pages → Source** を「**GitHub Actions**」に変更
-2. `main` ブランチに push する
-
-`.github/workflows/deploy.yml` が自動でビルドして公開します。
+`main` ブランチに push すると、`.github/workflows/deploy.yml` が自動でビルドして公開します。
+Pages の有効化もワークフローが行うので、設定画面での操作は要りません。
 公開先は `https://<あなたのユーザー名>.github.io/my-health-care-app/` です。
 
 > リポジトリ名を変えたり独自ドメインを使ったりする場合は、`vite.config.ts` の
