@@ -1,6 +1,9 @@
 # main ブランチに push すると GitHub Pages に自動で公開する。
-# configure-pages の enablement: true により、初回の Pages 有効化も
-# このワークフロー自身が行うため、設定画面での操作は不要。
+#
+# 初回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」に
+# しておく必要がある。enablement: true を付けてワークフロー側から有効化する
+# ことも試せるが、GITHUB_TOKEN に Pages サイトの作成権限が無い構成では
+# "Resource not accessible by integration" で失敗するため、確実なのは手動設定。
 name: Deploy to GitHub Pages
 
 on:
@@ -30,7 +33,7 @@ jobs:
       - run: npm run build
       - uses: actions/configure-pages@v5
         with:
-          # Pages が未設定のリポジトリでも、ここで有効化してくれる
+          # 権限が足りていれば、未設定の Pages をここで有効化してくれる
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
