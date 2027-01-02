@@ -1,5 +1,6 @@
 import type { AppData } from '../types'
 import { sleepDurationHours } from './date'
+import { calcSleepScore, WAKE_FEEL_LABEL } from './sleepScore'
 
 function download(filename: string, content: string, type: string) {
   const blob = new Blob([content], { type })
@@ -31,6 +32,8 @@ const CSV_HEADER = [
   '就寝時間',
   '起床時間',
   '睡眠時間(h)',
+  '寝起き',
+  '睡眠スコア',
   'メモ',
 ]
 
@@ -60,6 +63,8 @@ export function downloadCsv(data: AppData, filename: string) {
       s?.bedTime,
       s?.wakeTime,
       hours,
+      s?.wakeFeel ? WAKE_FEEL_LABEL[s.wakeFeel] : undefined,
+      calcSleepScore(data, date)?.total,
       memo,
     ].map(csvCell).join(',')
   })

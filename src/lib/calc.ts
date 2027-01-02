@@ -1,6 +1,7 @@
 import type { AppData, BodyEntry, MetricKey, SleepEntry } from '../types'
 import { METRIC_BY_KEY } from '../types'
 import { sleepDurationHours } from './date'
+import { calcSleepScore } from './sleepScore'
 
 /** 身長 cm と体重 kg から BMI */
 export function calcBmi(weightKg: number, heightCm: number): number | null {
@@ -30,6 +31,11 @@ export function buildSeries(data: AppData, key: MetricKey): SeriesPoint[] {
     for (const entry of Object.values(data.sleep)) {
       const hours = sleepDurationHours(entry.bedTime, entry.wakeTime)
       if (hours != null) points.push({ date: entry.date, value: hours })
+    }
+  } else if (key === 'sleepScore') {
+    for (const entry of Object.values(data.sleep)) {
+      const score = calcSleepScore(data, entry.date)
+      if (score != null) points.push({ date: entry.date, value: score.total })
     }
   } else if (key === 'bmi') {
     for (const entry of Object.values(data.body)) {
@@ -114,5 +120,5 @@ export function isBodyEntryEmpty(entry: Partial<BodyEntry>): boolean {
 }
 
 export function isSleepEntryEmpty(entry: Partial<SleepEntry>): boolean {
-  return !entry.bedTime && !entry.wakeTime && !entry.memo?.trim()
+  return !entry.bedTime && !entry.wakeTime && !entry.wakeFeel && !entry.memo?.trim()
 }

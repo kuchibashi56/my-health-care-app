@@ -239,6 +239,14 @@ h1, h2, h3 { line-height: 1.35; margin: 0; }
   background: var(--surface-sunken);
 }
 
+/* 入力欄の横に並ぶ小さなボタンが折り返さないようにする */
+.field__row .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.field__row .input[type='time'] { min-width: 0; }
+
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* ========================= フォーム ========================= */
@@ -494,6 +502,84 @@ textarea.input { min-height: 72px; resize: vertical; line-height: 1.5; }
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow);
+}
+
+/* ========================= 睡眠スコア ========================= */
+.score-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 2px 10px;
+}
+
+.score-hero__value {
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.score-hero__unit { font-size: 15px; font-weight: 600; color: var(--text-secondary); }
+
+.score-hero__band {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+/* メーター：塗りはアクセント、トラックは同じ色の薄い段 */
+.meter {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--series-1-soft);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.meter__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--series-1);
+  transition: width 240ms ease-out;
+}
+
+.score-table { display: grid; gap: 1px; }
+
+.score-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--grid);
+  font-size: 13.5px;
+}
+
+.score-row:last-child { border-bottom: 0; }
+.score-row__label { font-weight: 600; }
+.score-row__detail { color: var(--text-secondary); font-size: 12.5px; }
+.score-row__value { font-variant-numeric: tabular-nums; font-weight: 650; }
+
+.score-how {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.score-how p { margin: 0 0 12px; }
+.score-how p:last-child { margin-bottom: 0; }
+.score-how strong { color: var(--text); }
+
+.score-how__note {
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
 }
 
 /* ========================= テーブル ========================= */

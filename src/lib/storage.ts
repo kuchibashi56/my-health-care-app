@@ -1,4 +1,4 @@
-import type { AppData, BodyEntry, SleepEntry } from '../types'
+import type { AppData, BodyEntry, SleepEntry, WakeFeel } from '../types'
 
 const STORAGE_KEY = 'kenko-techo:v1'
 
@@ -20,6 +20,10 @@ function num(v: unknown): number | undefined {
 
 function str(v: unknown): string | undefined {
   return typeof v === 'string' && v.trim() !== '' ? v : undefined
+}
+
+function wakeFeel(v: unknown): WakeFeel | undefined {
+  return v === 'refreshed' || v === 'normal' || v === 'tired' ? v : undefined
 }
 
 /**
@@ -65,6 +69,7 @@ export function parseData(raw: unknown): AppData {
         date: key,
         bedTime: str(v.bedTime),
         wakeTime: str(v.wakeTime),
+        wakeFeel: wakeFeel(v.wakeFeel),
         memo: str(v.memo),
         updatedAt: str(v.updatedAt) ?? new Date().toISOString(),
       }

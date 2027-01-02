@@ -33,7 +33,11 @@ export function LineChart({ points, metric, referenceLine = null, height = 220 }
 
     const values = points.map((p) => p.value)
     if (referenceLine) values.push(referenceLine.value)
-    const scale = niceScale(Math.min(...values), Math.max(...values))
+    const scale = niceScale(Math.min(...values), Math.max(...values), 4, {
+      integerOnly: metric.decimals === 0,
+      hardMin: metric.min <= 0 ? metric.min : undefined,
+      hardMax: metric.key === 'sleepScore' ? metric.max : undefined,
+    })
     const decimals = Math.max(tickDecimals(scale.ticks), 0)
 
     const times = points.map((p) => fromISODate(p.date).getTime())
@@ -91,11 +95,13 @@ export function LineChart({ points, metric, referenceLine = null, height = 220 }
     setActiveIndex(nearest)
   }
 
-  // x 軸ラベルは最大 4 本まで間引く
+  // x 軸ラベルは最大 4 本まで間引き、最後のラベルと近すぎるものは落とす（重なり防止）
   const tickStep = Math.max(1, Math.ceil(g.coords.length / 4))
+  const lastX = g.coords[g.coords.length - 1].x
   const xTicks = g.coords
     .map((c, i) => ({ c, i }))
     .filter(({ i }) => i % tickStep === 0 || i === g.coords.length - 1)
+    .filter(({ c, i }) => i === g.coords.length - 1 || lastX - c.x >= 46)
 
   return (
     <div className="chart" ref={wrapRef}>

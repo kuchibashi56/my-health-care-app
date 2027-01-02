@@ -22,6 +22,9 @@ export interface BodyEntry {
   updatedAt: string
 }
 
+/** 朝起きたときの感じ。任意入力で、睡眠スコアの補正に使う。 */
+export type WakeFeel = 'refreshed' | 'normal' | 'tired'
+
 /** 睡眠 1 回分。date は「起きた日」で持つ。 */
 export interface SleepEntry {
   /** YYYY-MM-DD（起床日） */
@@ -30,6 +33,8 @@ export interface SleepEntry {
   bedTime?: string
   /** 起床時刻 HH:mm */
   wakeTime?: string
+  /** 寝起きの良さ（任意） */
+  wakeFeel?: WakeFeel
   memo?: string
   updatedAt: string
 }
@@ -55,6 +60,17 @@ export interface AppData {
   settings: Settings
 }
 
+/** BodyEntry に数値として入っている指標だけ */
+export type BodyMetricKey =
+  | 'weight'
+  | 'bmi'
+  | 'bodyFat'
+  | 'muscleMass'
+  | 'boneMass'
+  | 'visceralFat'
+  | 'bmr'
+  | 'bodyAge'
+
 export type MetricKey =
   | 'weight'
   | 'bmi'
@@ -65,6 +81,7 @@ export type MetricKey =
   | 'bmr'
   | 'bodyAge'
   | 'sleepHours'
+  | 'sleepScore'
 
 export interface MetricMeta {
   key: MetricKey
@@ -91,6 +108,7 @@ export const METRICS: MetricMeta[] = [
   { key: 'bmr', label: '基礎代謝', short: '基礎代謝', unit: 'kcal', decimals: 0, step: 1, min: 500, max: 4000, higherIsBetter: null, source: 'body' },
   { key: 'bodyAge', label: '体内年齢', short: '体内年齢', unit: '歳', decimals: 0, step: 1, min: 5, max: 120, higherIsBetter: false, source: 'body' },
   { key: 'sleepHours', label: '睡眠時間', short: '睡眠', unit: 'h', decimals: 1, step: 0.1, min: 0, max: 24, higherIsBetter: null, source: 'sleep' },
+  { key: 'sleepScore', label: '睡眠スコア', short: 'スコア', unit: '点', decimals: 0, step: 1, min: 0, max: 100, higherIsBetter: true, source: 'sleep' },
 ]
 
 export const METRIC_BY_KEY: Record<MetricKey, MetricMeta> = Object.fromEntries(
@@ -98,7 +116,7 @@ export const METRIC_BY_KEY: Record<MetricKey, MetricMeta> = Object.fromEntries(
 ) as Record<MetricKey, MetricMeta>
 
 /** 体組成の入力フォームに並べる順番（体重計の表示順に合わせている） */
-export const BODY_FIELDS: Exclude<MetricKey, 'sleepHours'>[] = [
+export const BODY_FIELDS: BodyMetricKey[] = [
   'weight',
   'bmi',
   'bodyFat',

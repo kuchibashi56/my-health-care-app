@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { DateBar } from '../components/DateBar'
 import { IconMoon, IconScale, IconTrash } from '../components/Icons'
 import { NumberField } from '../components/NumberField'
+import { SleepScoreCard } from '../components/SleepScoreCard'
 import { calcBmi } from '../lib/calc'
+import { calcSleepScore, WAKE_FEEL_OPTIONS } from '../lib/sleepScore'
 import { formatDuration, formatShort, nowHHmm, sleepDurationHours, todayISO } from '../lib/date'
 import { useStore } from '../lib/store'
 import { BODY_FIELDS, METRIC_BY_KEY, type BodyEntry } from '../types'
@@ -38,6 +40,7 @@ export function Record({ initialDate, initialTab = 'body', onToast }: Props) {
       : null
 
   const duration = sleepDurationHours(sleepEntry?.bedTime, sleepEntry?.wakeTime)
+  const sleepScore = calcSleepScore(data, date)
 
   const copyPrevious = () => {
     if (!previousBody) return
@@ -220,6 +223,31 @@ export function Record({ initialDate, initialTab = 'body', onToast }: Props) {
               </div>
 
               <div className="field">
+                <span className="field__label" id="wake-feel-label">
+                  寝起きの良さ（任意）
+                </span>
+                <div className="segmented" role="group" aria-labelledby="wake-feel-label">
+                  {WAKE_FEEL_OPTIONS.map((option) => {
+                    const selected = sleepEntry?.wakeFeel === option.value
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        className="segmented__item"
+                        aria-pressed={selected}
+                        // もう一度押すと取り消せる
+                        onClick={() =>
+                          upsertSleep(date, { wakeFeel: selected ? undefined : option.value })
+                        }
+                      >
+                        {option.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div className="field">
                 <label className="field__label" htmlFor="sleep-memo">
                   メモ
                 </label>
@@ -233,6 +261,8 @@ export function Record({ initialDate, initialTab = 'body', onToast }: Props) {
               </div>
             </div>
           </div>
+
+          {sleepScore && <SleepScoreCard score={sleepScore} goalHours={data.settings.sleepGoalHours} />}
 
           {sleepEntry && (
             <button

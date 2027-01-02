@@ -3,6 +3,7 @@ import { Sparkline } from '../components/Sparkline'
 import { IconCheck, IconMoon, IconScale } from '../components/Icons'
 import { buildSeries, currentStreak, formatValue, summarize } from '../lib/calc'
 import { formatDuration, formatLong, formatShort, sleepDurationHours, todayISO } from '../lib/date'
+import { calcSleepScore } from '../lib/sleepScore'
 import { useStore } from '../lib/store'
 import { METRIC_BY_KEY, type MetricKey } from '../types'
 
@@ -11,7 +12,7 @@ interface Props {
   onOpenTrend: (metric: MetricKey) => void
 }
 
-const TILE_METRICS: MetricKey[] = ['bmi', 'bodyFat', 'muscleMass', 'sleepHours']
+const TILE_METRICS: MetricKey[] = ['sleepScore', 'bodyFat', 'muscleMass', 'sleepHours']
 
 export function Home({ onOpenRecord, onOpenTrend }: Props) {
   const { data } = useStore()
@@ -41,7 +42,10 @@ export function Home({ onOpenRecord, onOpenTrend }: Props) {
       const parts: string[] = []
       if (body?.weight != null) parts.push(`体重 ${body.weight.toFixed(1)}kg`)
       if (body?.bodyFat != null) parts.push(`体脂肪 ${body.bodyFat.toFixed(1)}%`)
-      if (hours != null) parts.push(`睡眠 ${formatDuration(hours)}`)
+      if (hours != null) {
+        const score = calcSleepScore(data, date)
+        parts.push(`睡眠 ${formatDuration(hours)}${score ? `（${score.total}点）` : ''}`)
+      }
       return { date, summary: parts.join(' · ') || '記録あり', memo: body?.memo ?? sleep?.memo }
     })
   }, [data])
